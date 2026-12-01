@@ -83,7 +83,7 @@
       overflow-x: hidden;
     }
 
-        /* Directional Hero Background Layer (Raw Image) */
+            /* Directional Hero Background Layer (Raw Image + Subtle Dark Veil) */
     .hero-banner {
       position: relative;
       isolation: isolate;
@@ -94,13 +94,27 @@
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       background-image: url("raupatu-hero-bg.jpg");
       background-size: cover;
       background-position: center right;
       background-repeat: no-repeat;
       opacity: 1;
       pointer-events: none;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(6, 11, 23, 0.42);
+      pointer-events: none;
+    }
+
+    .hero-banner > * {
+      position: relative;
+      z-index: 1;
     }
 
     /* Compact Footer Background Layer (Raw Image) */
