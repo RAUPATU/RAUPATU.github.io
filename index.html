@@ -83,70 +83,43 @@
       overflow-x: hidden;
     }
 
-    /* Directional Hero Background Layer */
+        /* Directional Hero Background Layer (Raw Image) */
     .hero-banner {
       position: relative;
       isolation: isolate;
-      background-color: var(--bg-obsidian);
+      background-color: transparent;
     }
 
     .hero-banner::before {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -2;
+      z-index: -1;
       background-image: url("raupatu-hero-bg.jpg");
       background-size: cover;
       background-position: center right;
       background-repeat: no-repeat;
-      opacity: 0.56;
+      opacity: 1;
       pointer-events: none;
     }
 
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        90deg,
-        rgba(6, 11, 23, 0.96) 0%,
-        rgba(11, 21, 43, 0.85) 55%,
-        rgba(17, 34, 68, 0.58) 100%
-      );
-      pointer-events: none;
-    }
-
-    /* Compact Footer Background Layer (Midnight Navy Scrim) */
+    /* Compact Footer Background Layer (Raw Image) */
     .footer-banner {
       position: relative;
       isolation: isolate;
-      background-color: #040710;
+      background-color: transparent;
     }
 
     .footer-banner::before {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -2;
+      z-index: -1;
       background-image: url("raupatu-footer-bg.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 0.44;
-      pointer-events: none;
-    }
-
-    .footer-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        180deg,
-        rgba(4, 7, 16, 0.93) 0%,
-        rgba(8, 16, 33, 0.86) 100%
-      );
+      opacity: 1;
       pointer-events: none;
     }
 
