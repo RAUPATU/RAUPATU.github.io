@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RAUPATU | Digital Asset Development &amp; Stewardship</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="raupatu-favicon-clr.png?v=22" />
-  <link rel="icon" type="image/png" sizes="192x192" href="raupatu-favicon-clr.png?v=22" />
+  <link rel="icon" type="image/png" href="raupatu-favicon-clr.png?v=22" />
   <link rel="apple-touch-icon" sizes="180x180" href="raupatu-favicon-clr.png?v=22" />
   <meta name="description" content="Established on Māori values and indigenous stewardship, RAUPATU collaborates with communities, organisations, and builders worldwide guided by integrity, care and accountability." />
   <meta name="theme-color" content="#060B17" />
@@ -29,30 +28,18 @@
           colors: {
             obsidian: '#060B17',
             surface: '#0B1428',
-            surfaceHover: '#111E3B',
+            cardSurface: '#121D3A',
             stoneText: '#F0F6FF',
             mutedStone: '#A5B8D4',
-            goldAccent: '#60A5FA',
-            jadeBright: '#93C5FD',
-            jadeMid: '#3B82F6',
-            /* Distinct Cobalt & Navy Section Palettes */
-            heroBg: '#060B17',
-            heroSurface: '#0B152B',
-            heroAccent: '#60A5FA',
-            provBg: '#070F21',
+            primaryAccent: '#60A5FA',
             provSurface: '#0D1B38',
             provAccent: '#38BDF8',
             focusBg: '#050914',
             focusSurface: '#0A1326',
             focusAccent: '#93C5FD',
-            collabBg: '#060D1E',
-            collabSurface: '#0C1933',
-            collabAccent: '#60A5FA',
             connectBg: '#081226',
             connectSurface: '#0F1E3D',
             connectAccent: '#7DD3FC',
-            footerBg: '#040710',
-            footerSurface: '#081021',
             footerAccent: '#3B82F6'
           },
           fontFamily: {
@@ -64,49 +51,27 @@
   </script>
 
   <style>
-    /* Base Studio Styling & Custom Scrim Layers (Cobalt & Navy Palette) */
-    :root {
-      --bg-obsidian: #060B17;
-      --bg-surface: #0B1428;
-      --text-primary: #F0F6FF;
-      --text-muted: #A5B8D4;
-      --accent-gold: #60A5FA;
-      --accent-jade-bright: #93C5FD;
-      --accent-jade-mid: #3B82F6;
-      --border-hairline: rgba(147, 197, 253, 0.16);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      background-color: var(--bg-obsidian);
-      color: var(--text-primary);
-      font-family: "Avenir Next", Avenir, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    /* Directional Hero Background Layer (Raw Image + Subtle Dark Veil) */
-    .hero-banner {
+    /* Hero & Footer Background Layers */
+    .hero-banner,
+    .footer-banner {
       position: relative;
       isolation: isolate;
-      background-color: transparent;
     }
 
-    .hero-banner::before {
+    .hero-banner::before,
+    .footer-banner::before {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -2;
-      background-image: url("raupatu-hero-bg.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 1;
       pointer-events: none;
+    }
+
+    .hero-banner::before {
+      z-index: -2;
+      background-image: url("raupatu-hero-bg.jpg");
     }
 
     .hero-banner::after {
@@ -123,24 +88,9 @@
       z-index: 1;
     }
 
-    /* Compact Footer Background Layer (Raw Image) */
-    .footer-banner {
-      position: relative;
-      isolation: isolate;
-      background-color: transparent;
-    }
-
     .footer-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
       z-index: -1;
       background-image: url("raupatu-footer-bg.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 1;
-      pointer-events: none;
     }
 
     /* Centered Modal Transitions */
@@ -175,10 +125,10 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-obsidian text-stoneText selection:bg-goldAccent/25 selection:text-stoneText">
+<body class="min-h-screen flex flex-col overflow-x-hidden bg-obsidian font-sans text-stoneText antialiased selection:bg-primaryAccent/25 selection:text-stoneText">
 
   <!-- Skip Link for Accessibility -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-goldAccent focus:ring-1 focus:ring-goldAccent">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primaryAccent focus:ring-1 focus:ring-primaryAccent">
     Skip to main content
   </a>
 
@@ -186,13 +136,12 @@
   <header class="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8">
       <!-- Brand Lockup -->
-      <a href="#" class="group inline-flex items-center focus:outline-none" aria-label="RAUPATU Home">
+      <a href="#" class="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryAccent/60" aria-label="RAUPATU Home">
         <img
           src="raupatu-logo.png"
           alt="RAUPATU"
-          style="height: 28px; width: auto;"
-          class="object-contain transition-opacity duration-200 group-hover:opacity-90"
-          onerror="this.style.display='none'"
+          class="h-7 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
+          onerror="this.outerHTML='<span class=\'text-sm font-bold tracking-[0.22em] text-stoneText\'>RAUPATU</span>'"
         />
       </a>
 
@@ -214,7 +163,7 @@
           href="https://github.com/raupatu"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-surface/80 px-3 py-1.5 text-xs font-medium tracking-wide text-stoneText transition-colors hover:border-goldAccent/50 hover:text-goldAccent sm:text-sm"
+          class="inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-surface/80 px-3 py-1.5 text-xs font-medium tracking-wide text-stoneText transition-colors hover:border-primaryAccent/50 hover:text-primaryAccent sm:text-sm"
         >
           <span>GitHub</span>
           <span aria-hidden="true">↗</span>
@@ -225,9 +174,9 @@
 
   <main id="main-content" class="flex-1">
     <!-- Centered Editorial Hero Section -->
-    <section class="hero-banner flex min-h-[72vh] items-center justify-center border-b border-heroAccent/15 py-20 sm:py-28 lg:py-32">
+    <section class="hero-banner flex min-h-[72vh] items-center justify-center border-b border-primaryAccent/15 py-20 sm:py-28 lg:py-32">
       <div class="mx-auto max-w-5xl px-6 text-center sm:px-8">
-        <p class="mb-4 text-xs font-semibold tracking-[0.22em] text-heroAccent uppercase">
+        <p class="mb-4 text-xs font-semibold tracking-[0.22em] text-primaryAccent uppercase">
           Aotearoa New Zealand · 3199
         </p>
 
@@ -237,7 +186,7 @@
             src="raupatu-logo.png"
             alt="RAUPATU"
             class="h-14 w-auto shrink-0 object-contain sm:h-24"
-            onerror="this.style.display='none'"
+            onerror="this.outerHTML='<span class=\'text-3xl font-bold tracking-[0.22em] text-stoneText sm:text-5xl\'>RAUPATU</span>'"
           />
         </div>
 
@@ -250,7 +199,7 @@
         </p>
 
         <!-- Whakataukī Callout Card -->
-        <blockquote class="mx-auto mt-9 max-w-xl rounded-xl border border-heroAccent/15 bg-[#121D3A] px-6 py-5 text-center backdrop-blur-sm">
+        <blockquote class="mx-auto mt-9 max-w-xl rounded-xl border border-primaryAccent/15 bg-cardSurface px-6 py-5 text-center backdrop-blur-sm">
           <p lang="mi" class="text-base font-semibold italic tracking-wide text-stoneText sm:text-lg">
             “Kia whakatōmuri te haere whakamua.”
           </p>
@@ -262,7 +211,7 @@
     </section>
 
     <!-- Provenance & Te Aka Dictionary Reference -->
-    <section id="provenance" class="border-b border-provAccent/15 bg-gradient-to-r from-[#050914] to-[#0A1326] py-16 sm:py-24" aria-labelledby="provenance-heading">
+    <section id="provenance" class="border-b border-provAccent/15 bg-gradient-to-r from-focusBg to-focusSurface py-16 sm:py-24" aria-labelledby="provenance-heading">
       <div class="mx-auto max-w-5xl px-6 sm:px-8">
         <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
@@ -288,7 +237,7 @@
               <span class="text-xs font-semibold tracking-[0.16em] text-provAccent uppercase">
                 Te Aka Māori Dictionary
               </span>
-              <span lang="mi" class="rounded bg-provBg/80 px-2 py-0.5 text-[11px] font-medium text-provAccent">
+              <span lang="mi" class="rounded bg-obsidian/80 px-2 py-0.5 text-[11px] font-medium text-provAccent">
                 Kupu
               </span>
             </div>
@@ -308,7 +257,7 @@
       </div>
     </section>
 
-    <!-- Focus Areas (2x2 Grid + Centered Modal Trigger; Boxes: #121D3A) -->
+    <!-- Focus Areas (2x2 Grid + Centered Modal Trigger) -->
     <section id="focus" class="border-b border-focusAccent/15 bg-gradient-to-l from-focusBg to-focusSurface py-16 sm:py-24" aria-labelledby="focus-heading">
       <div class="mx-auto max-w-5xl px-6 sm:px-8">
         <div class="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -318,191 +267,19 @@
               Focus Areas
             </h2>
           </div>
-          <span class="text-xs tracking-widest text-[#A5B8D4] uppercase">Capabilities</span>
+          <span class="text-xs tracking-widest text-mutedStone uppercase">Capabilities</span>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <!-- Card 01 -->
-          <button
-            type="button"
-            data-focus-id="01"
-            aria-haspopup="dialog"
-            class="focus-card group flex flex-col justify-between rounded-xl border border-sky-400/20 bg-[#121D3A] p-6 text-left transition-all duration-200 hover:border-sky-400/55 focus:outline-none focus:ring-2 focus:ring-sky-400/50 sm:p-7"
-          >
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold tracking-widest text-sky-300">01</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-sky-400/70 transition-transform duration-200 group-hover:scale-125 group-hover:bg-sky-300" aria-hidden="true"></span>
-              </div>
-
-              <h3 class="mt-4 text-base font-bold tracking-tight text-stoneText sm:text-lg">
-                Branding, Visual Identity &amp; Graphic Design
-              </h3>
-
-              <p class="mt-2.5 text-[15px] leading-relaxed text-[#A5B8D4] sm:text-base">
-                Vector systems, visual brand architectures, and high-resolution digital asset catalogues.
-              </p>
-            </div>
-
-            <div class="mt-6">
-              <div class="flex flex-wrap gap-2" aria-label="Deliverables">
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Design Systems
-                </span>
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Asset Catalogues
-                </span>
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Custom Branding
-                </span>
-              </div>
-
-              <div class="mt-5 flex items-center justify-between border-t border-sky-400/15 pt-4">
-                <span class="text-xs font-semibold tracking-wider text-stoneText uppercase transition-colors group-hover:text-sky-300">
-                  Explore <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-                </span>
-              </div>
-            </div>
-          </button>
-
-          <!-- Card 02 -->
-          <button
-            type="button"
-            data-focus-id="02"
-            aria-haspopup="dialog"
-            class="focus-card group flex flex-col justify-between rounded-xl border border-sky-400/20 bg-[#121D3A] p-6 text-left transition-all duration-200 hover:border-sky-400/55 focus:outline-none focus:ring-2 focus:ring-sky-400/50 sm:p-7"
-          >
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold tracking-widest text-sky-300">02</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-sky-400/70 transition-transform duration-200 group-hover:scale-125 group-hover:bg-sky-300" aria-hidden="true"></span>
-              </div>
-
-              <h3 class="mt-4 text-base font-bold tracking-tight text-stoneText sm:text-lg">
-                IP Protection, Governance &amp; Data Sovereignty
-              </h3>
-
-              <p class="mt-2.5 text-[15px] leading-relaxed text-[#A5B8D4] sm:text-base">
-                Governance frameworks, licensing templates, and custodial protocols.
-              </p>
-            </div>
-
-            <div class="mt-6">
-              <div class="flex flex-wrap gap-2" aria-label="Deliverables">
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Governance Models
-                </span>
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Licensing Frameworks
-                </span>
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Access Protocols
-                </span>
-              </div>
-
-              <div class="mt-5 flex items-center justify-between border-t border-sky-400/15 pt-4">
-                <span class="text-xs font-semibold tracking-wider text-stoneText uppercase transition-colors group-hover:text-sky-300">
-                  Explore <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-                </span>
-              </div>
-            </div>
-          </button>
-
-          <!-- Card 03 -->
-          <button
-            type="button"
-            data-focus-id="03"
-            aria-haspopup="dialog"
-            class="focus-card group flex flex-col justify-between rounded-xl border border-sky-400/20 bg-[#121D3A] p-6 text-left transition-all duration-200 hover:border-sky-400/55 focus:outline-none focus:ring-2 focus:ring-sky-400/50 sm:p-7"
-          >
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold tracking-widest text-sky-300">03</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-sky-400/70 transition-transform duration-200 group-hover:scale-125 group-hover:bg-sky-300" aria-hidden="true"></span>
-              </div>
-
-              <h3 class="mt-4 text-base font-bold tracking-tight text-stoneText sm:text-lg">
-                Sovereign AI &amp; Local Systems
-              </h3>
-
-              <p class="mt-2.5 text-[15px] leading-relaxed text-[#A5B8D4] sm:text-base">
-                Closed, client-controlled knowledge tools and local inference pipelines.
-              </p>
-            </div>
-
-            <div class="mt-6">
-              <div class="flex flex-wrap gap-2" aria-label="Deliverables">
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Closed RAG
-                </span>
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Local Models
-                </span>
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Private Archives
-                </span>
-              </div>
-
-              <div class="mt-5 flex items-center justify-between border-t border-sky-400/15 pt-4">
-                <span class="text-xs font-semibold tracking-wider text-stoneText uppercase transition-colors group-hover:text-sky-300">
-                  Explore <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-                </span>
-              </div>
-            </div>
-          </button>
-
-          <!-- Card 04 -->
-          <button
-            type="button"
-            data-focus-id="04"
-            aria-haspopup="dialog"
-            class="focus-card group flex flex-col justify-between rounded-xl border border-sky-400/20 bg-[#121D3A] p-6 text-left transition-all duration-200 hover:border-sky-400/55 focus:outline-none focus:ring-2 focus:ring-sky-400/50 sm:p-7"
-          >
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold tracking-widest text-sky-300">04</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-sky-400/70 transition-transform duration-200 group-hover:scale-125 group-hover:bg-sky-300" aria-hidden="true"></span>
-              </div>
-
-              <h3 class="mt-4 text-base font-bold tracking-tight text-stoneText sm:text-lg">
-                Digital Infrastructure &amp; Stewardship
-              </h3>
-
-              <p class="mt-2.5 text-[15px] leading-relaxed text-[#A5B8D4] sm:text-base">
-                Purpose-built web platforms, digital archives, and enduring deployment pipelines.
-              </p>
-            </div>
-
-            <div class="mt-6">
-              <div class="flex flex-wrap gap-2" aria-label="Deliverables">
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Web Platforms
-                </span>
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Digital Repositories
-                </span>
-                <span class="rounded-md border border-sky-400/20 bg-[#050914]/85 px-2.5 py-1 text-xs font-medium text-[#A5B8D4]">
-                  Stewardship Ops
-                </span>
-              </div>
-
-              <div class="mt-5 flex items-center justify-between border-t border-sky-400/15 pt-4">
-                <span class="text-xs font-semibold tracking-wider text-stoneText uppercase transition-colors group-hover:text-sky-300">
-                  Explore <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-                </span>
-              </div>
-            </div>
-          </button>
-        </div>
+        <div id="focus-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2"></div>
       </div>
     </section>
 
-    <!-- Whakapapa Section (Box: #121D3A) -->
-    <section id="whakapapa" class="border-b border-collabAccent/15 bg-gradient-to-r from-[#050914] to-[#0A1326] py-16 sm:py-24" aria-labelledby="whakapapa-heading">
+    <!-- Whakapapa Section -->
+    <section id="whakapapa" class="border-b border-primaryAccent/15 bg-gradient-to-r from-focusBg to-focusSurface py-16 sm:py-24" aria-labelledby="whakapapa-heading">
       <div class="mx-auto max-w-5xl px-6 sm:px-8">
         <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <span class="text-xs font-semibold tracking-[0.2em] text-collabAccent uppercase"><span lang="mi">Ko wai mātou</span> · About Us</span>
+            <span class="text-xs font-semibold tracking-[0.2em] text-primaryAccent uppercase"><span lang="mi">Ko wai mātou</span> · About Us</span>
             <h2 id="whakapapa-heading" lang="mi" class="mt-1 text-2xl font-bold tracking-tight text-stoneText sm:text-3xl">
               Whakapapa
             </h2>
@@ -524,25 +301,25 @@
             </p>
 
             <!-- Plain-English Summary for International & Non-Reo Readers -->
-            <p class="border-t border-collabAccent/15 pt-4 text-sm leading-relaxed text-mutedStone/90 sm:text-[15px]">
+            <p class="border-t border-primaryAccent/15 pt-4 text-sm leading-relaxed text-mutedStone/90 sm:text-[15px]">
               Opening with All Honour &amp; Glory to God (The Father), farewelling those who have passed, and welcoming all who are present—this <span lang="mi">kaupapa</span> is grounded in growing up on the <span lang="mi">Te Whānau-a-Maruhaeremuri</span>, <span lang="mi">Te Whānau-a-Pararaki</span>, and <span lang="mi">Te Whānau-a-Kauaetangohia</span> tribal lands, where the sacred communal grounds (<span lang="mi">marae</span>) instilled the values of hospitality (<span lang="mi">manaakitanga</span>), guardianship (<span lang="mi">kaitiakitanga</span>), kinship (<span lang="mi">whanaungatanga</span>), and creative craft (<span lang="mi">ngā mahi toi</span>). Today, that foundation guides our commitment to uplifting people, communities, and organisations, and inspiring future generations.
             </p>
           </div>
 
           <!-- Compact Whakapapa Lineage Card -->
-          <aside class="rounded-xl border border-collabAccent/20 bg-[#121D3A] p-5 sm:p-6 lg:col-span-5" aria-label="Whakapapa Lineage">
-            <div class="flex items-center justify-between border-b border-collabAccent/15 pb-3">
-              <span lang="mi" class="text-xs font-semibold tracking-[0.16em] text-collabAccent uppercase">
+          <aside class="rounded-xl border border-primaryAccent/20 bg-cardSurface p-5 sm:p-6 lg:col-span-5" aria-label="Whakapapa Lineage">
+            <div class="flex items-center justify-between border-b border-primaryAccent/15 pb-3">
+              <span lang="mi" class="text-xs font-semibold tracking-[0.16em] text-primaryAccent uppercase">
                 Whakapapa Chart
               </span>
-              <span lang="mi" class="rounded bg-collabBg/80 px-2 py-0.5 text-[11px] font-medium text-collabAccent">
+              <span lang="mi" class="rounded bg-obsidian/80 px-2 py-0.5 text-[11px] font-medium text-primaryAccent">
                 Kāwai
               </span>
             </div>
 
             <dl class="mt-4 space-y-3.5 text-sm leading-relaxed">
               <div>
-                <dt class="text-xs font-semibold tracking-wider text-collabAccent uppercase">
+                <dt class="text-xs font-semibold tracking-wider text-primaryAccent uppercase">
                   <span lang="mi">Iwi</span> | Tribe
                 </dt>
                 <dd lang="mi" class="mt-0.5 text-stoneText">
@@ -551,7 +328,7 @@
               </div>
 
               <div>
-                <dt class="text-xs font-semibold tracking-wider text-collabAccent uppercase">
+                <dt class="text-xs font-semibold tracking-wider text-primaryAccent uppercase">
                   <span lang="mi">Hapū</span> | Sub-Tribe
                 </dt>
                 <dd lang="mi" class="mt-0.5 text-stoneText">
@@ -560,7 +337,7 @@
               </div>
 
               <div>
-                <dt class="text-xs font-semibold tracking-wider text-collabAccent uppercase">
+                <dt class="text-xs font-semibold tracking-wider text-primaryAccent uppercase">
                   <span lang="mi">Whānau</span> | Family
                 </dt>
                 <dd class="mt-0.5 space-y-1 text-stoneText">
@@ -574,7 +351,7 @@
               </div>
 
               <div>
-                <dt class="text-xs font-semibold tracking-wider text-collabAccent uppercase">
+                <dt class="text-xs font-semibold tracking-wider text-primaryAccent uppercase">
                   <span lang="mi">Tutohu Whenua</span> | Tribal Lands
                 </dt>
                 <dd lang="mi" class="mt-0.5 text-stoneText">
@@ -583,7 +360,7 @@
               </div>
 
               <div>
-                <dt class="text-xs font-semibold tracking-wider text-collabAccent uppercase">
+                <dt class="text-xs font-semibold tracking-wider text-primaryAccent uppercase">
                   <span lang="mi">Whakapapa Ake</span> | Genealogical Connections
                 </dt>
                 <dd class="mt-0.5 text-stoneText">
@@ -597,7 +374,7 @@
     </section>
 
     <!-- Connect Section -->
-    <section id="connect" class="border-t border-connectAccent/25 bg-gradient-to-l from-[#050914] to-[#0A1326] py-16 sm:py-24" aria-labelledby="connect-heading">
+    <section id="connect" class="border-t border-connectAccent/25 bg-gradient-to-l from-focusBg to-focusSurface py-16 sm:py-24" aria-labelledby="connect-heading">
       <div class="mx-auto max-w-5xl px-6 sm:px-8">
         <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
@@ -634,9 +411,7 @@
                 Copy Email
               </button>
             </div>
-            <p id="copy-feedback" class="mt-2.5 h-4 text-xs font-medium text-connectAccent opacity-0 transition-opacity duration-200" role="status" aria-live="polite">
-              Copied raupatu.nz@gmail.com to clipboard.
-            </p>
+            <p id="copy-feedback" class="mt-2.5 h-4 text-xs font-medium text-connectAccent opacity-0 transition-opacity duration-200" role="status" aria-live="polite"></p>
           </div>
 
           <!-- Repository & Platform Links -->
@@ -711,7 +486,7 @@
       <div class="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
         <div>
           <div class="flex items-center gap-2.5">
-            <span id="modal-number" class="font-mono text-xs font-semibold tracking-widest text-goldAccent">01</span>
+            <span id="modal-number" class="font-mono text-xs font-semibold tracking-widest text-primaryAccent">01</span>
             <span class="text-xs font-medium tracking-[0.16em] text-mutedStone uppercase">Focus Area</span>
           </div>
           <h3 id="modal-title" class="mt-1.5 text-base font-bold tracking-tight text-stoneText sm:text-lg"></h3>
@@ -722,7 +497,7 @@
           type="button"
           id="modal-close-btn"
           aria-label="Close modal"
-          class="rounded-lg border border-white/[0.08] bg-obsidian/80 p-2 text-mutedStone transition-colors hover:border-goldAccent/50 hover:text-stoneText focus:outline-none focus:ring-2 focus:ring-goldAccent/60"
+          class="rounded-lg border border-white/[0.08] bg-obsidian/80 p-2 text-mutedStone transition-colors hover:border-primaryAccent/50 hover:text-stoneText focus:outline-none focus:ring-2 focus:ring-primaryAccent/60"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -734,21 +509,21 @@
       <!-- Modal Content Sections -->
       <div class="mt-5 space-y-5 text-sm leading-relaxed sm:text-[15px]">
         <div>
-          <h4 class="text-xs font-semibold tracking-[0.18em] text-goldAccent uppercase">
+          <h4 class="text-xs font-semibold tracking-[0.18em] text-primaryAccent uppercase">
             The <span lang="mi">Kaupapa</span>
           </h4>
           <p id="modal-kaupapa" class="mt-1.5 text-mutedStone"></p>
         </div>
 
         <div>
-          <h4 class="text-xs font-semibold tracking-[0.18em] text-goldAccent uppercase">
+          <h4 class="text-xs font-semibold tracking-[0.18em] text-primaryAccent uppercase">
             What We Deliver
           </h4>
           <p id="modal-deliver" class="mt-1.5 text-stoneText/90"></p>
         </div>
 
         <div>
-          <h4 class="text-xs font-semibold tracking-[0.18em] text-goldAccent uppercase">
+          <h4 class="text-xs font-semibold tracking-[0.18em] text-primaryAccent uppercase">
             How We Engage
           </h4>
           <p id="modal-engage" class="mt-1.5 text-mutedStone"></p>
@@ -760,7 +535,7 @@
         <a
           href="#connect"
           id="modal-cta-btn"
-          class="inline-flex items-center gap-2 rounded-lg bg-goldAccent px-4 py-2.5 text-xs font-bold tracking-wider text-obsidian uppercase transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-goldAccent"
+          class="inline-flex items-center gap-2 rounded-lg bg-primaryAccent px-4 py-2.5 text-xs font-bold tracking-wider text-obsidian uppercase transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-primaryAccent"
         >
           <span>Discuss this <span lang="mi">Kaupapa</span></span>
           <span aria-hidden="true">→</span>
@@ -769,7 +544,7 @@
         <button
           type="button"
           id="modal-dismiss-btn"
-          class="rounded-lg border border-white/[0.1] bg-obsidian px-4 py-2.5 text-xs font-medium tracking-wide text-mutedStone transition-colors hover:text-stoneText focus:outline-none focus:ring-2 focus:ring-goldAccent/60"
+          class="rounded-lg border border-white/[0.1] bg-obsidian px-4 py-2.5 text-xs font-medium tracking-wide text-mutedStone transition-colors hover:text-stoneText focus:outline-none focus:ring-2 focus:ring-primaryAccent/60"
         >
           Close
         </button>
@@ -777,98 +552,158 @@
     </div>
   </div>
 
-  <!-- Interactive Modal & Clipboard Script -->
+  <!-- Interactive Focus Grid, Modal & Clipboard Script -->
   <script>
     (function () {
-      /* Copy Email to Clipboard (iFrame-safe execCommand fallback) */
-      var copyBtn = document.getElementById('copy-email-btn');
-      var feedbackEl = document.getElementById('copy-feedback');
-      var emailAddress = 'raupatu.nz@gmail.com';
-      var feedbackTimer = null;
+      /* Copy Email to Clipboard (Modern Clipboard API + iFrame-safe fallback) */
+      const copyBtn = document.getElementById('copy-email-btn');
+      const feedbackEl = document.getElementById('copy-feedback');
+      const emailAddress = 'raupatu.nz@gmail.com';
+      let feedbackTimer = null;
+
+      function showFeedback(message) {
+        if (!feedbackEl) return;
+        feedbackEl.textContent = message;
+        feedbackEl.classList.remove('opacity-0');
+        feedbackEl.classList.add('opacity-100');
+
+        if (feedbackTimer) clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(function () {
+          feedbackEl.classList.remove('opacity-100');
+          feedbackEl.classList.add('opacity-0');
+        }, 3000);
+      }
+
+      function fallbackCopy() {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = emailAddress;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+
+        try {
+          document.execCommand('copy');
+          showFeedback('Copied ' + emailAddress + ' to clipboard.');
+        } catch (err) {
+          showFeedback('Email: ' + emailAddress);
+        }
+
+        document.body.removeChild(tempInput);
+      }
 
       if (copyBtn && feedbackEl) {
         copyBtn.addEventListener('click', function () {
-          var tempInput = document.createElement('textarea');
-          tempInput.value = emailAddress;
-          tempInput.setAttribute('readonly', '');
-          tempInput.style.position = 'fixed';
-          tempInput.style.opacity = '0';
-          document.body.appendChild(tempInput);
-          tempInput.select();
-
-          try {
-            document.execCommand('copy');
-            feedbackEl.textContent = 'Copied ' + emailAddress + ' to clipboard.';
-          } catch (err) {
-            feedbackEl.textContent = 'Email: ' + emailAddress;
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(emailAddress)
+              .then(function () {
+                showFeedback('Copied ' + emailAddress + ' to clipboard.');
+              })
+              .catch(fallbackCopy);
+          } else {
+            fallbackCopy();
           }
-
-          document.body.removeChild(tempInput);
-          feedbackEl.classList.remove('opacity-0');
-          feedbackEl.classList.add('opacity-100');
-
-          if (feedbackTimer) clearTimeout(feedbackTimer);
-          feedbackTimer = setTimeout(function () {
-            feedbackEl.classList.remove('opacity-100');
-            feedbackEl.classList.add('opacity-0');
-          }, 3000);
         });
       }
 
-      /* Focus Areas Modal Data */
-      var focusPillars = {
-        '01': {
-          number: '01',
+      /* Single Source of Truth for Focus Areas */
+      const focusPillars = [
+        {
+          id: '01',
           title: 'Branding, Visual Identity & Graphic Design',
+          summary: 'Vector systems, visual brand architectures, and high-resolution digital asset catalogues.',
           tags: ['Design Systems', 'Asset Catalogues', 'Custom Branding'],
           kaupapa: 'Strong visual identities—whether for a local business, a personal venture, or a collective kaupapa—are often flattened or locked inside messy files that degrade over time. Shaped by indigenous craft and precision, our work builds visual narratives with clarity and care.',
           deliver: 'Bespoke branding and visual identity systems, custom marks and tohu, master vector libraries, structured digital asset catalogues, and print-ready production frameworks.',
           engage: 'Walking alongside sole traders, small businesses, communities, tertiary institutions, and organisations—from a fresh visual identity to full asset catalogues and ongoing creative stewardship.'
         },
-        '02': {
-          number: '02',
+        {
+          id: '02',
           title: 'IP Protection, Governance & Data Sovereignty',
+          summary: 'Governance frameworks, licensing templates, and custodial protocols.',
           tags: ['Governance Models', 'Licensing Frameworks', 'Access Protocols'],
           kaupapa: 'Standard commercial defaults rarely protect creator intent, sensitive information, or collective cultural ownership once work enters digital circulation. Whether safeguarding business assets or protecting taonga and whakapapa, clear boundaries belong at the start.',
           deliver: 'Custom governance charters, clear licensing and usage frameworks for businesses, communities, institutions, and organisations, attribution rules, and tiered access protocols.',
           engage: 'Collaborative advisory, practical framework drafting alongside founders, community leaders, or legal counsel, and ongoing stewardship alignment.'
         },
-        '03': {
-          number: '03',
+        {
+          id: '03',
           title: 'Sovereign AI & Local Systems',
+          summary: 'Closed, client-controlled knowledge tools and local inference pipelines.',
           tags: ['Closed RAG', 'Local Models', 'Private Archives'],
           kaupapa: 'Uploading confidential business records, research, kōrero, or whakapapa into public cloud AI exposes your knowledge to external training pipelines and third-party control. True sovereignty means keeping your compute and memory in-house.',
           deliver: 'Local-first retrieval-augmented generation (RAG) systems, offline and on-premise model deployments, and private knowledge-base search tools.',
           engage: 'Practical system design, private local deployment, and hands-on capability building so individuals, small teams, and institutions own and run their own tools.'
         },
-        '04': {
-          number: '04',
+        {
+          id: '04',
           title: 'Digital Infrastructure & Stewardship',
+          summary: 'Purpose-built web platforms, digital archives, and enduring deployment pipelines.',
           tags: ['Web Platforms', 'Digital Repositories', 'Stewardship Ops'],
           kaupapa: 'Too many independent, business, and community builds rely on fragile proprietary lock-ins that become costly or hard to maintain over time. Good digital infrastructure should be clean, portable, and built to last.',
           deliver: 'Minimalist, high-craft web platforms, structured digital repositories, clean version-controlled codebases, and clear handover documentation.',
           engage: 'From launching a clean foundational website for a new venture to building full digital archives, long-term stewardship, and practical handovers.'
         }
-      };
+      ];
 
-      var modal = document.getElementById('focus-modal');
-      var modalNumber = document.getElementById('modal-number');
-      var modalTitle = document.getElementById('modal-title');
-      var modalTags = document.getElementById('modal-tags');
-      var modalKaupapa = document.getElementById('modal-kaupapa');
-      var modalDeliver = document.getElementById('modal-deliver');
-      var modalEngage = document.getElementById('modal-engage');
-      var closeBtn = document.getElementById('modal-close-btn');
-      var dismissBtn = document.getElementById('modal-dismiss-btn');
-      var ctaBtn = document.getElementById('modal-cta-btn');
-      var activeTrigger = null;
+      /* Render Focus Area Cards */
+      const focusGrid = document.getElementById('focus-grid');
+      if (focusGrid) {
+        focusPillars.forEach(function (pillar) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-haspopup', 'dialog');
+          btn.className = 'group flex flex-col justify-between rounded-xl border border-sky-400/20 bg-cardSurface p-6 text-left transition-all duration-200 hover:border-sky-400/55 focus:outline-none focus:ring-2 focus:ring-sky-400/50 sm:p-7';
 
-      function openModal(id, triggerEl) {
-        var pillar = focusPillars[id];
+          const tagsHtml = pillar.tags.map(function (tag) {
+            return '<span class="rounded-md border border-sky-400/20 bg-focusBg/85 px-2.5 py-1 text-xs font-medium text-mutedStone">' + tag + '</span>';
+          }).join('');
+
+          btn.innerHTML =
+            '<div>' +
+              '<div class="flex items-center justify-between">' +
+                '<span class="font-mono text-xs font-semibold tracking-widest text-sky-300">' + pillar.id + '</span>' +
+                '<span class="h-1.5 w-1.5 rounded-full bg-sky-400/70 transition-transform duration-200 group-hover:scale-125 group-hover:bg-sky-300" aria-hidden="true"></span>' +
+              '</div>' +
+              '<h3 class="mt-4 text-base font-bold tracking-tight text-stoneText sm:text-lg">' + pillar.title + '</h3>' +
+              '<p class="mt-2.5 text-[15px] leading-relaxed text-mutedStone sm:text-base">' + pillar.summary + '</p>' +
+            '</div>' +
+            '<div class="mt-6">' +
+              '<div class="flex flex-wrap gap-2" aria-label="Deliverables">' + tagsHtml + '</div>' +
+              '<div class="mt-5 flex items-center justify-between border-t border-sky-400/15 pt-4">' +
+                '<span class="text-xs font-semibold tracking-wider text-stoneText uppercase transition-colors group-hover:text-sky-300">' +
+                  'Explore <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>' +
+                '</span>' +
+              '</div>' +
+            '</div>';
+
+          btn.addEventListener('click', function () {
+            openModal(pillar, btn);
+          });
+
+          focusGrid.appendChild(btn);
+        });
+      }
+
+      /* Accessible Modal Logic with Focus Trap */
+      const modal = document.getElementById('focus-modal');
+      const modalNumber = document.getElementById('modal-number');
+      const modalTitle = document.getElementById('modal-title');
+      const modalTags = document.getElementById('modal-tags');
+      const modalKaupapa = document.getElementById('modal-kaupapa');
+      const modalDeliver = document.getElementById('modal-deliver');
+      const modalEngage = document.getElementById('modal-engage');
+      const closeBtn = document.getElementById('modal-close-btn');
+      const dismissBtn = document.getElementById('modal-dismiss-btn');
+      const ctaBtn = document.getElementById('modal-cta-btn');
+      let activeTrigger = null;
+
+      function openModal(pillar, triggerEl) {
         if (!pillar || !modal) return;
         activeTrigger = triggerEl || document.activeElement;
 
-        modalNumber.textContent = pillar.number;
+        modalNumber.textContent = pillar.id;
         modalTitle.textContent = pillar.title;
         modalKaupapa.textContent = pillar.kaupapa;
         modalDeliver.textContent = pillar.deliver;
@@ -876,7 +711,7 @@
 
         modalTags.innerHTML = '';
         pillar.tags.forEach(function (tag) {
-          var badge = document.createElement('span');
+          const badge = document.createElement('span');
           badge.className = 'rounded-md border border-white/[0.08] bg-obsidian/80 px-2.5 py-1 text-xs font-medium text-mutedStone';
           badge.textContent = tag;
           modalTags.appendChild(badge);
@@ -898,27 +733,37 @@
         }
       }
 
-      document.querySelectorAll('.focus-card[data-focus-id]').forEach(function (card) {
-        card.addEventListener('click', function () {
-          openModal(card.getAttribute('data-focus-id'), card);
-        });
-      });
-
       if (closeBtn) closeBtn.addEventListener('click', function () { closeModal(true); });
       if (dismissBtn) dismissBtn.addEventListener('click', function () { closeModal(true); });
       if (ctaBtn) ctaBtn.addEventListener('click', function () { closeModal(false); });
 
       if (modal) {
         modal.addEventListener('click', function (event) {
-          if (event.target === modal) {
-            closeModal(true);
-          }
+          if (event.target === modal) closeModal(true);
         });
       }
 
       document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+        if (!modal || !modal.classList.contains('is-open')) return;
+
+        if (event.key === 'Escape') {
           closeModal(true);
+          return;
+        }
+
+        if (event.key === 'Tab') {
+          const focusable = modal.querySelectorAll('a[href], button:not([disabled])');
+          if (!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
         }
       });
     })();
