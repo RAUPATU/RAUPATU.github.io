@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="raupatu-favicon-clr.png?v=45" />
   <link rel="apple-touch-icon" sizes="180x180" href="raupatu-favicon-clr.png?v=99" />
   <meta name="description" content="Established on Māori values and indigenous stewardship, RAUPATU collaborates with communities, organisations, and builders worldwide guided by integrity, care and accountability." />
-  <meta name="theme-color" content="#060B17" />
+  <meta name="theme-color" content="#06100B" />
 
   <!-- Open Graph Metadata -->
   <meta property="og:title" content="RAUPATU | Digital Asset Development &amp; Stewardship" />
@@ -26,21 +26,21 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#060B17',
-            surface: '#0B1428',
-            cardSurface: '#121D3A',
-            stoneText: '#F0F6FF',
-            mutedStone: '#A5B8D4',
-            primaryAccent: '#60A5FA',
-            provSurface: '#0D1B38',
-            provAccent: '#38BDF8',
-            focusBg: '#050914',
-            focusSurface: '#0A1326',
-            focusAccent: '#93C5FD',
-            connectBg: '#081226',
-            connectSurface: '#0F1E3D',
-            connectAccent: '#7DD3FC',
-            footerAccent: '#3B82F6'
+            obsidian: '#06100B',
+            surface: '#10241D',
+            cardSurface: '#1D392C',
+            stoneText: '#F2F8F5',
+            mutedStone: '#A7BDB3',
+            primaryAccent: '#68B58D',
+            provSurface: '#10241D',
+            provAccent: '#68B58D',
+            focusBg: '#06100B',
+            focusSurface: '#10241D',
+            focusAccent: '#7EC4A0',
+            connectBg: '#06100B',
+            connectSurface: '#10241D',
+            connectAccent: '#68B58D',
+            footerAccent: '#68B58D'
           },
           fontFamily: {
             sans: ['"Avenir Next"', 'Avenir', '"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
@@ -79,7 +79,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: rgba(6, 11, 23, 0.52);
+      background: rgba(6, 16, 11, 0.52);
       pointer-events: none;
     }
 
@@ -654,25 +654,25 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.setAttribute('aria-haspopup', 'dialog');
-          btn.className = 'group flex flex-col justify-between rounded-xl border border-sky-400/20 bg-cardSurface p-6 text-left transition-all duration-200 hover:border-sky-400/55 focus:outline-none focus:ring-2 focus:ring-sky-400/50 sm:p-7';
+          btn.className = 'group flex flex-col justify-between rounded-xl border border-primaryAccent/20 bg-cardSurface p-6 text-left transition-all duration-200 hover:border-primaryAccent/55 focus:outline-none focus:ring-2 focus:ring-primaryAccent/50 sm:p-7';
 
           const tagsHtml = pillar.tags.map(function (tag) {
-            return '<span class="rounded-md border border-sky-400/20 bg-focusBg/85 px-2.5 py-1 text-xs font-medium text-mutedStone">' + tag + '</span>';
+            return '<span class="rounded-md border border-primaryAccent/20 bg-focusBg/85 px-2.5 py-1 text-xs font-medium text-mutedStone">' + tag + '</span>';
           }).join('');
 
           btn.innerHTML =
             '<div>' +
               '<div class="flex items-center justify-between">' +
-                '<span class="font-mono text-xs font-semibold tracking-widest text-sky-300">' + pillar.id + '</span>' +
-                '<span class="h-1.5 w-1.5 rounded-full bg-sky-400/70 transition-transform duration-200 group-hover:scale-125 group-hover:bg-sky-300" aria-hidden="true"></span>' +
+                '<span class="font-mono text-xs font-semibold tracking-widest text-primaryAccent">' + pillar.id + '</span>' +
+                '<span class="h-1.5 w-1.5 rounded-full bg-primaryAccent/70 transition-transform duration-200 group-hover:scale-125 group-hover:bg-focusAccent" aria-hidden="true"></span>' +
               '</div>' +
               '<h3 class="mt-4 text-base font-bold tracking-tight text-stoneText sm:text-lg">' + pillar.title + '</h3>' +
               '<p class="mt-2.5 text-[15px] leading-relaxed text-mutedStone sm:text-base">' + pillar.summary + '</p>' +
             '</div>' +
             '<div class="mt-6">' +
               '<div class="flex flex-wrap gap-2" aria-label="Deliverables">' + tagsHtml + '</div>' +
-              '<div class="mt-5 flex items-center justify-between border-t border-sky-400/15 pt-4">' +
-                '<span class="text-xs font-semibold tracking-wider text-stoneText uppercase transition-colors group-hover:text-sky-300">' +
+              '<div class="mt-5 flex items-center justify-between border-t border-primaryAccent/15 pt-4">' +
+                '<span class="text-xs font-semibold tracking-wider text-stoneText uppercase transition-colors group-hover:text-primaryAccent">' +
                   'Explore <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>' +
                 '</span>' +
               '</div>' +
