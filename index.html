@@ -61,19 +61,26 @@
     .page-bg::before {
       content: "";
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100lvh;
       z-index: -2;
       background-image: url("raupatu-hero-bg.jpg");
       background-size: cover;
-      background-position: center;
+      background-position: center top;
       background-repeat: no-repeat;
       pointer-events: none;
+      transform: translateZ(0);
     }
 
     .page-bg::after {
       content: "";
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100lvh;
       z-index: -1;
       background: rgba(6, 16, 11, 0.56);
       pointer-events: none;
