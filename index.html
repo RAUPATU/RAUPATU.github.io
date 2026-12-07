@@ -51,46 +51,53 @@
   </script>
 
   <style>
-    /* Hero & Footer Background Layers */
-    .hero-banner,
-    .footer-banner {
+    /* Shared Background Layer for Every Section Page */
+    .page-bg {
       position: relative;
       isolation: isolate;
+      background-color: #06100B;
     }
 
-    .hero-banner::before,
-    .footer-banner::before {
+    .page-bg::before {
       content: "";
-      position: absolute;
+      position: fixed;
       inset: 0;
+      z-index: -2;
+      background-image: url("raupatu-hero-bg.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       pointer-events: none;
     }
 
-    .hero-banner::before {
-      z-index: -2;
-      background-image: url("raupatu-hero-bg.jpg");
-    }
-
-    .hero-banner::after {
+    .page-bg::after {
       content: "";
-      position: absolute;
+      position: fixed;
       inset: 0;
       z-index: -1;
-      background: rgba(6, 16, 11, 0.52);
+      background: rgba(6, 16, 11, 0.56);
       pointer-events: none;
     }
 
-    .hero-banner > * {
-      position: relative;
-      z-index: 1;
+    /* Page View Switching */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 240ms ease-out;
     }
 
-    .footer-banner::before {
-      z-index: -1;
-      background-image: url("raupatu-footer-bg.jpg");
+    .page-view.is-active {
+      display: flex;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Centered Modal Transitions */
@@ -118,14 +125,16 @@
       html {
         scroll-behavior: auto;
       }
+      .page-view,
       .modal-overlay,
       .modal-dialog {
+        animation: none;
         transition: none;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col overflow-x-hidden bg-obsidian font-sans text-stoneText antialiased selection:bg-primaryAccent/25 selection:text-stoneText">
+<body class="page-bg min-h-screen flex flex-col overflow-x-hidden font-sans text-stoneText antialiased selection:bg-primaryAccent/25 selection:text-stoneText">
 
   <!-- Skip Link for Accessibility -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primaryAccent focus:ring-1 focus:ring-primaryAccent">
@@ -133,10 +142,10 @@
   </a>
 
   <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8">
-      <!-- Brand Lockup -->
-      <a href="#" class="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryAccent/60" aria-label="RAUPATU Home">
+  <header class="sticky top-0 z-40 w-full border-b border-primaryAccent/15 bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-4 sm:px-8">
+      <!-- Brand Lockup (Returns to Home Page) -->
+      <a href="#home" data-nav="home" class="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryAccent/60" aria-label="RAUPATU Home">
         <img
           src="raupatu-logo.png"
           alt="RAUPATU"
@@ -145,25 +154,28 @@
         />
       </a>
 
-      <!-- Navigation Links -->
-      <nav class="flex items-center gap-4 sm:gap-7" aria-label="Primary navigation">
-        <a href="#provenance" class="hidden text-sm font-medium text-mutedStone transition-colors hover:text-stoneText sm:inline-block">
+      <!-- Page Navigation Links -->
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-7" aria-label="Primary navigation">
+        <a href="#home" data-nav="home" class="nav-link text-xs font-medium text-mutedStone transition-colors hover:text-stoneText sm:text-sm">
+          Home
+        </a>
+        <a href="#provenance" data-nav="provenance" class="nav-link text-xs font-medium text-mutedStone transition-colors hover:text-stoneText sm:text-sm">
           Provenance
         </a>
-        <a href="#focus" class="hidden text-sm font-medium text-mutedStone transition-colors hover:text-stoneText sm:inline-block">
+        <a href="#focus" data-nav="focus" class="nav-link text-xs font-medium text-mutedStone transition-colors hover:text-stoneText sm:text-sm">
           Focus Areas
         </a>
-        <a href="#whakapapa" class="hidden text-sm font-medium text-mutedStone transition-colors hover:text-stoneText md:inline-block">
+        <a href="#whakapapa" data-nav="whakapapa" class="nav-link text-xs font-medium text-mutedStone transition-colors hover:text-stoneText sm:text-sm">
           Whakapapa
         </a>
-        <a href="#connect" class="text-sm font-medium text-mutedStone transition-colors hover:text-stoneText">
+        <a href="#connect" data-nav="connect" class="nav-link text-xs font-medium text-mutedStone transition-colors hover:text-stoneText sm:text-sm">
           Connect
         </a>
         <a
           href="https://github.com/raupatu"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-surface/80 px-3 py-1.5 text-xs font-medium tracking-wide text-stoneText transition-colors hover:border-primaryAccent/50 hover:text-primaryAccent sm:text-sm"
+          class="inline-flex items-center gap-1 rounded-md border border-primaryAccent/20 bg-surface/80 px-3 py-1.5 text-xs font-medium tracking-wide text-stoneText transition-colors hover:border-primaryAccent/60 hover:text-primaryAccent sm:text-sm"
         >
           <span>GitHub</span>
           <span aria-hidden="true">↗</span>
@@ -172,9 +184,10 @@
     </div>
   </header>
 
-  <main id="main-content" class="flex-1">
-    <!-- Centered Editorial Hero Section -->
-    <section class="hero-banner flex min-h-[72vh] items-center justify-center border-b border-primaryAccent/15 py-20 sm:py-28 lg:py-32">
+  <main id="main-content" class="flex-1 flex flex-col">
+
+    <!-- PAGE 1: Home / Hero -->
+    <section id="home" data-page="home" class="page-view is-active flex-1 items-center justify-center py-16 sm:py-24">
       <div class="mx-auto max-w-5xl px-6 text-center sm:px-8">
         <p class="mb-4 text-xs font-semibold tracking-[0.22em] text-primaryAccent uppercase">
           Aotearoa New Zealand · 3199
@@ -199,7 +212,7 @@
         </p>
 
         <!-- Whakataukī Callout Card -->
-        <blockquote class="mx-auto mt-9 max-w-xl rounded-xl border border-primaryAccent/15 bg-cardSurface px-6 py-5 text-center backdrop-blur-sm">
+        <blockquote class="mx-auto mt-9 max-w-xl rounded-xl border border-primaryAccent/20 bg-cardSurface/90 px-6 py-5 text-center backdrop-blur-sm">
           <p lang="mi" class="text-base font-semibold italic tracking-wide text-stoneText sm:text-lg">
             “Kia whakatōmuri te haere whakamua.”
           </p>
@@ -210,9 +223,9 @@
       </div>
     </section>
 
-    <!-- Provenance & Te Aka Dictionary Reference -->
-    <section id="provenance" class="border-b border-provAccent/15 bg-gradient-to-r from-focusBg to-focusSurface py-16 sm:py-24" aria-labelledby="provenance-heading">
-      <div class="mx-auto max-w-5xl px-6 sm:px-8">
+    <!-- PAGE 2: Provenance & Te Aka Dictionary Reference -->
+    <section id="provenance" data-page="provenance" class="page-view flex-1 items-center py-16 sm:py-24" aria-labelledby="provenance-heading">
+      <div class="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <span class="text-xs font-semibold tracking-[0.2em] text-provAccent uppercase">Origins &amp; Intent</span>
@@ -225,14 +238,14 @@
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           <!-- Main Provenance Narrative -->
-          <div class="lg:col-span-7">
+          <div class="rounded-xl border border-provAccent/15 bg-obsidian/65 p-6 backdrop-blur-sm lg:col-span-7">
             <p class="text-base leading-relaxed text-mutedStone sm:text-lg">
               RAUPATU takes a word carrying heavy historical weight and reframes it toward protection, sovereignty, and guardianship in the digital space. For Māori, the history of the word is immediately understood; for others, it is an invitation to learn it. Either way, it sets the stakes from the outset. Grounded in Māori values, our work safeguards the cultural identity, knowledge, and creative work of indigenous peoples and of every community, business, and individual who entrusts it to us.
             </p>
           </div>
 
           <!-- Compact Te Aka Māori Dictionary Reference Box -->
-          <aside class="rounded-xl border border-provAccent/20 bg-provSurface/90 p-5 sm:p-6 lg:col-span-5" aria-label="Te Aka Māori Dictionary Reference">
+          <aside class="rounded-xl border border-provAccent/20 bg-provSurface/90 p-5 backdrop-blur-sm sm:p-6 lg:col-span-5" aria-label="Te Aka Māori Dictionary Reference">
             <div class="flex items-center justify-between border-b border-provAccent/15 pb-3">
               <span class="text-xs font-semibold tracking-[0.16em] text-provAccent uppercase">
                 Te Aka Māori Dictionary
@@ -257,9 +270,9 @@
       </div>
     </section>
 
-    <!-- Focus Areas (2x2 Grid + Centered Modal Trigger) -->
-    <section id="focus" class="border-b border-focusAccent/15 bg-gradient-to-l from-focusBg to-focusSurface py-16 sm:py-24" aria-labelledby="focus-heading">
-      <div class="mx-auto max-w-5xl px-6 sm:px-8">
+    <!-- PAGE 3: Focus Areas (2x2 Grid + Centered Modal Trigger) -->
+    <section id="focus" data-page="focus" class="page-view flex-1 items-center py-16 sm:py-24" aria-labelledby="focus-heading">
+      <div class="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <div class="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <span class="text-xs font-semibold tracking-[0.2em] text-focusAccent uppercase">Core Practice</span>
@@ -274,9 +287,9 @@
       </div>
     </section>
 
-    <!-- Whakapapa Section -->
-    <section id="whakapapa" class="border-b border-primaryAccent/15 bg-gradient-to-r from-focusBg to-focusSurface py-16 sm:py-24" aria-labelledby="whakapapa-heading">
-      <div class="mx-auto max-w-5xl px-6 sm:px-8">
+    <!-- PAGE 4: Whakapapa Section -->
+    <section id="whakapapa" data-page="whakapapa" class="page-view flex-1 items-center py-16 sm:py-24" aria-labelledby="whakapapa-heading">
+      <div class="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <span class="text-xs font-semibold tracking-[0.2em] text-primaryAccent uppercase"><span lang="mi">Ko wai mātou</span> · About Us</span>
@@ -289,7 +302,7 @@
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           <!-- Main Whakapapa Narrative -->
-          <div class="space-y-4 leading-relaxed text-mutedStone lg:col-span-7">
+          <div class="space-y-4 rounded-xl border border-primaryAccent/15 bg-obsidian/65 p-6 leading-relaxed text-mutedStone backdrop-blur-sm lg:col-span-7">
             <p lang="mi" class="text-[17px] sm:text-[18px]">
               He Hōnore, He Korōria ki Te Atua, he maungārongo ki te mata o te whenua, he whakaaro pai ki ngā tāngata katoa. Āmine. Kai ngā mate o te wā, koutou kua whetūrangihia, haere koutou. Kia tātou te hunga ora, tēnā tātou katoa.
             </p>
@@ -307,7 +320,7 @@
           </div>
 
           <!-- Compact Whakapapa Lineage Card -->
-          <aside class="rounded-xl border border-primaryAccent/20 bg-cardSurface p-5 sm:p-6 lg:col-span-5" aria-label="Whakapapa Lineage">
+          <aside class="rounded-xl border border-primaryAccent/20 bg-cardSurface/95 p-5 backdrop-blur-sm sm:p-6 lg:col-span-5" aria-label="Whakapapa Lineage">
             <div class="flex items-center justify-between border-b border-primaryAccent/15 pb-3">
               <span lang="mi" class="text-xs font-semibold tracking-[0.16em] text-primaryAccent uppercase">
                 Whakapapa Chart
@@ -373,9 +386,9 @@
       </div>
     </section>
 
-    <!-- Connect Section -->
-    <section id="connect" class="border-t border-connectAccent/25 bg-gradient-to-l from-focusBg to-focusSurface py-16 sm:py-24" aria-labelledby="connect-heading">
-      <div class="mx-auto max-w-5xl px-6 sm:px-8">
+    <!-- PAGE 5: Connect Section -->
+    <section id="connect" data-page="connect" class="page-view flex-1 items-center py-16 sm:py-24" aria-labelledby="connect-heading">
+      <div class="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <span class="text-xs font-semibold tracking-[0.2em] text-connectAccent uppercase">Correspondence</span>
@@ -386,7 +399,7 @@
           <span class="text-xs tracking-widest text-mutedStone uppercase">Online Inquiries</span>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 rounded-xl border border-connectAccent/20 bg-connectSurface/90 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+        <div class="grid grid-cols-1 gap-6 rounded-xl border border-connectAccent/20 bg-connectSurface/90 p-6 backdrop-blur-sm sm:p-8 lg:grid-cols-12 lg:items-center">
           <!-- Direct Email Column -->
           <div class="lg:col-span-7">
             <span class="text-xs font-semibold tracking-[0.16em] text-connectAccent uppercase">
@@ -458,10 +471,11 @@
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- Compact Structured Studio Footer with Background Image -->
-  <footer class="footer-banner border-t border-footerAccent/20 py-10 sm:py-12">
+  <!-- Compact Structured Studio Footer -->
+  <footer class="border-t border-footerAccent/20 bg-obsidian/80 py-8 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl flex-col justify-between gap-4 px-6 sm:flex-row sm:items-center sm:px-8">
       <p class="text-xs font-medium tracking-wide text-stoneText sm:text-sm">
         RAUPATU · <span class="text-footerAccent">NZBN: 9429048664493</span> · Aotearoa New Zealand
@@ -552,9 +566,77 @@
     </div>
   </div>
 
-  <!-- Interactive Focus Grid, Modal & Clipboard Script -->
+  <!-- Interactive Router, Focus Grid, Modal & Clipboard Script -->
   <script>
     (function () {
+      /* Page View Router */
+      const pages = document.querySelectorAll('[data-page]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const validPages = ['home', 'provenance', 'focus', 'whakapapa', 'connect'];
+
+      const pageTitles = {
+        home: 'RAUPATU | Digital Asset Development & Stewardship',
+        provenance: 'Provenance | RAUPATU',
+        focus: 'Focus Areas | RAUPATU',
+        whakapapa: 'Whakapapa | RAUPATU',
+        connect: 'Connect | RAUPATU'
+      };
+
+      function showPage(pageName, updateHash) {
+        const target = validPages.includes(pageName) ? pageName : 'home';
+
+        pages.forEach(function (section) {
+          if (section.getAttribute('data-page') === target) {
+            section.classList.add('is-active');
+          } else {
+            section.classList.remove('is-active');
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          const isCurrent = link.getAttribute('data-nav') === target;
+          if (isCurrent) {
+            link.classList.remove('text-mutedStone');
+            link.classList.add('text-primaryAccent', 'font-semibold');
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.classList.remove('text-primaryAccent', 'font-semibold');
+            link.classList.add('text-mutedStone');
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        document.title = pageTitles[target] || pageTitles.home;
+
+        if (updateHash) {
+          const newHash = '#' + target;
+          if (window.location.hash !== newHash) {
+            history.pushState(null, '', newHash);
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          const hash = anchor.getAttribute('href').replace('#', '');
+          if (validPages.includes(hash)) {
+            e.preventDefault();
+            showPage(hash, true);
+          }
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        const currentHash = window.location.hash.replace('#', '');
+        showPage(currentHash || 'home', false);
+      });
+
+      /* Initialise View on Load */
+      const initialPage = window.location.hash.replace('#', '') || 'home';
+      showPage(initialPage, false);
+
       /* Copy Email to Clipboard (Modern Clipboard API + iFrame-safe fallback) */
       const copyBtn = document.getElementById('copy-email-btn');
       const feedbackEl = document.getElementById('copy-feedback');
@@ -654,7 +736,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.setAttribute('aria-haspopup', 'dialog');
-          btn.className = 'group flex flex-col justify-between rounded-xl border border-primaryAccent/20 bg-cardSurface p-6 text-left transition-all duration-200 hover:border-primaryAccent/55 focus:outline-none focus:ring-2 focus:ring-primaryAccent/50 sm:p-7';
+          btn.className = 'group flex flex-col justify-between rounded-xl border border-primaryAccent/20 bg-cardSurface/95 p-6 text-left backdrop-blur-sm transition-all duration-200 hover:border-primaryAccent/55 focus:outline-none focus:ring-2 focus:ring-primaryAccent/50 sm:p-7';
 
           const tagsHtml = pillar.tags.map(function (tag) {
             return '<span class="rounded-md border border-primaryAccent/20 bg-focusBg/85 px-2.5 py-1 text-xs font-medium text-mutedStone">' + tag + '</span>';
@@ -735,7 +817,13 @@
 
       if (closeBtn) closeBtn.addEventListener('click', function () { closeModal(true); });
       if (dismissBtn) dismissBtn.addEventListener('click', function () { closeModal(true); });
-      if (ctaBtn) ctaBtn.addEventListener('click', function () { closeModal(false); });
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeModal(false);
+          showPage('connect', true);
+        });
+      }
 
       if (modal) {
         modal.addEventListener('click', function (event) {
