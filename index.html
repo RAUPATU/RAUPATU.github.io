@@ -502,9 +502,14 @@
       <p class="text-xs font-medium tracking-wide text-stoneText sm:text-sm">
         RAUPATU · <span class="text-footerAccent">NZBN: 9429048664493</span> · Aotearoa New Zealand
       </p>
-      <p class="text-xs text-mutedStone">
-        &copy; Copyright 2026 RAUPATU.
-      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <p class="text-xs text-mutedStone">
+          &copy; Copyright 2026 RAUPATU.
+        </p>
+        <a href="#" id="shielded-logo">
+          <img alt="shielded" src="https://shielded.co.nz/img/custom-logo.png" height="60" width="60">
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -874,6 +879,19 @@
           }
         }
       });
+    })();
+  </script>
+
+  <script src="https://staticcdn.co.nz/embed/embed.js"></script>
+  <script>
+    (function () {
+      window.onload = function () {
+        var frameName = new ds07o6pcmkorn({
+          openElementId: "#shielded-logo",
+          modalID: "modal",
+        });
+        frameName.init();
+      };
     })();
   </script>
 </body>
