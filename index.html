@@ -99,25 +99,9 @@
       background: linear-gradient(to right, #10241D 0%, #538D6E 100%);
     }
 
-    /* Page View Switching */
-    .page-view {
-      display: none;
-      animation: pageFadeIn 240ms ease-out;
-    }
-
-    .page-view.is-active {
-      display: flex;
-    }
-
-    @keyframes pageFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* Single-Page Section Offset for Sticky Header */
+    section[data-page] {
+      scroll-margin-top: 4.5rem;
     }
 
     /* Centered Modal Transitions */
@@ -145,7 +129,6 @@
       html {
         scroll-behavior: auto;
       }
-      .page-view,
       .modal-overlay,
       .modal-dialog {
         animation: none;
@@ -164,7 +147,7 @@
   <!-- Sticky Top Navigation Bar -->
   <header class="sticky top-0 z-40 w-full border-b border-primaryAccent/15 bg-obsidian/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-4 sm:px-8">
-      <!-- Brand Lockup (Returns to Home Page) -->
+      <!-- Brand Lockup (Returns to Home Section) -->
       <a href="#home" data-nav="home" class="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primaryAccent/60" aria-label="RAUPATU Home">
         <img
           src="raupatu-logo.png"
@@ -207,7 +190,7 @@
   <main id="main-content" class="flex-1 flex flex-col">
 
     <!-- PAGE 1: Home / Hero -->
-    <section id="home" data-page="home" class="page-view is-active flex-1 items-center justify-center py-16 sm:py-24">
+    <section id="home" data-page="home" class="flex min-h-[calc(100vh-4.5rem)] items-center justify-center py-16 sm:py-24">
       <div class="mx-auto max-w-5xl px-6 text-center sm:px-8">
         <p class="mb-4 text-xs font-semibold tracking-[0.22em] text-primaryAccent uppercase">
           Aotearoa New Zealand · 3199
@@ -244,7 +227,7 @@
     </section>
 
     <!-- PAGE 2: Provenance & Te Aka Dictionary Reference -->
-    <section id="provenance" data-page="provenance" class="page-view flex-1 items-center py-16 sm:py-24" aria-labelledby="provenance-heading">
+    <section id="provenance" data-page="provenance" class="flex items-center border-t border-primaryAccent/10 py-16 sm:py-24" aria-labelledby="provenance-heading">
       <div class="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
@@ -291,7 +274,7 @@
     </section>
 
     <!-- PAGE 3: Focus Areas (2x2 Grid + Centered Modal Trigger) -->
-    <section id="focus" data-page="focus" class="page-view flex-1 items-center py-16 sm:py-24" aria-labelledby="focus-heading">
+    <section id="focus" data-page="focus" class="flex items-center border-t border-primaryAccent/10 py-16 sm:py-24" aria-labelledby="focus-heading">
       <div class="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <div class="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
@@ -308,7 +291,7 @@
     </section>
 
     <!-- PAGE 4: Whakapapa Section -->
-    <section id="whakapapa" data-page="whakapapa" class="page-view flex-1 items-center py-16 sm:py-24" aria-labelledby="whakapapa-heading">
+    <section id="whakapapa" data-page="whakapapa" class="flex items-center border-t border-primaryAccent/10 py-16 sm:py-24" aria-labelledby="whakapapa-heading">
       <div class="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
@@ -407,7 +390,7 @@
     </section>
 
     <!-- PAGE 5: Connect Section -->
-    <section id="connect" data-page="connect" class="page-view flex-1 items-center py-16 sm:py-24" aria-labelledby="connect-heading">
+    <section id="connect" data-page="connect" class="flex items-center border-t border-primaryAccent/10 py-16 sm:py-24" aria-labelledby="connect-heading">
       <div class="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
@@ -605,32 +588,16 @@
     </div>
   </div>
 
-  <!-- Interactive Router, Focus Grid, Modal & Clipboard Script -->
+  <!-- Interactive Navigation Spy, Focus Grid, Modal & Clipboard Script -->
   <script>
     (function () {
-      /* Page View Router */
-      const pages = document.querySelectorAll('[data-page]');
+      /* Single-Page Scroll Navigation & Active Section Highlighting */
+      const sections = document.querySelectorAll('[data-page]');
       const navLinks = document.querySelectorAll('.nav-link');
-      const validPages = ['home', 'provenance', 'focus', 'whakapapa', 'connect'];
+      const validSections = ['home', 'provenance', 'focus', 'whakapapa', 'connect'];
 
-      const pageTitles = {
-        home: 'RAUPATU | Digital Asset Development & Stewardship',
-        provenance: 'Provenance | RAUPATU',
-        focus: 'Focus Areas | RAUPATU',
-        whakapapa: 'Whakapapa | RAUPATU',
-        connect: 'Connect | RAUPATU'
-      };
-
-      function showPage(pageName, updateHash) {
-        const target = validPages.includes(pageName) ? pageName : 'home';
-
-        pages.forEach(function (section) {
-          if (section.getAttribute('data-page') === target) {
-            section.classList.add('is-active');
-          } else {
-            section.classList.remove('is-active');
-          }
-        });
+      function setActiveNav(sectionName) {
+        const target = validSections.includes(sectionName) ? sectionName : 'home';
 
         navLinks.forEach(function (link) {
           const isCurrent = link.getAttribute('data-nav') === target;
@@ -644,37 +611,46 @@
             link.removeAttribute('aria-current');
           }
         });
-
-        document.title = pageTitles[target] || pageTitles.home;
-
-        if (updateHash) {
-          const newHash = '#' + target;
-          if (window.location.hash !== newHash) {
-            history.pushState(null, '', newHash);
-          }
-        }
-
-        window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
       document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
         anchor.addEventListener('click', function (e) {
           const hash = anchor.getAttribute('href').replace('#', '');
-          if (validPages.includes(hash)) {
-            e.preventDefault();
-            showPage(hash, true);
+          if (validSections.includes(hash)) {
+            const targetEl = document.getElementById(hash);
+            if (targetEl) {
+              e.preventDefault();
+              setActiveNav(hash);
+              targetEl.scrollIntoView({ behavior: 'smooth' });
+              if (window.location.hash !== '#' + hash) {
+                history.pushState(null, '', '#' + hash);
+              }
+            }
           }
         });
       });
 
-      window.addEventListener('hashchange', function () {
-        const currentHash = window.location.hash.replace('#', '');
-        showPage(currentHash || 'home', false);
-      });
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('data-page');
+                if (id) setActiveNav(id);
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        );
 
-      /* Initialise View on Load */
-      const initialPage = window.location.hash.replace('#', '') || 'home';
-      showPage(initialPage, false);
+        sections.forEach(function (section) {
+          observer.observe(section);
+        });
+      }
+
+      /* Initialise Active Nav on Load */
+      const initialSection = window.location.hash.replace('#', '') || 'home';
+      setActiveNav(initialSection);
 
       /* Copy Email to Clipboard (Modern Clipboard API + iFrame-safe fallback) */
       const copyBtn = document.getElementById('copy-email-btn');
@@ -860,7 +836,12 @@
         ctaBtn.addEventListener('click', function (e) {
           e.preventDefault();
           closeModal(false);
-          showPage('connect', true);
+          const connectEl = document.getElementById('connect');
+          if (connectEl) {
+            setActiveNav('connect');
+            connectEl.scrollIntoView({ behavior: 'smooth' });
+            history.pushState(null, '', '#connect');
+          }
         });
       }
 
